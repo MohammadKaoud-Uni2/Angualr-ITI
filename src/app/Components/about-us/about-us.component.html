@@ -1,0 +1,14 @@
+<h1>About Us</h1>
+<button (click)="NavigateToValue()"  class="btn btn-primary">values</button>
+<button (click)="NavigateToActive()" class="btn btn-info m-2">active</button>
+
+
+<p> hello from store :{{fakeNumber}}</p>
+
+<button class="btn btn-success"(click)="increaseCounter()">+</button>
+<button class="btn btn-danger"(click)="decreaseCounter()">-</button>
+<br>
+<button class="btn btn-warning" (click)="changeDirection()">ChangeDirection</button>
+
+
+<router-outlet></router-outlet>

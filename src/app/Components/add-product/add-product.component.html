@@ -1,0 +1,50 @@
+<form #addProductForm=ngForm>
+  
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input required minlength="3"#productName=ngModel [(ngModel)]="newProduct.name" type="text" class="form-control" id="Name" placeholder="Product-Name"
+    name="name">
+    <div class="text-danger">
+      @if(productName.invalid&&productName.touched){
+        @if(productName.errors?.['required']){
+              <p>Product Name is Required</p>
+        }
+      @if(productName.errors?.['minlength']){
+                <p>Minimum Length is 3 length of characters</p> 
+
+      }
+      }
+  
+    </div>
+  </div>
+  <div class="form-group mt-2">
+    <label for="quantity">quantity</label>
+    <input [(ngModel)]="newProduct.quantity" type="number" class="form-control" id="quantity" placeholder="Product-quantity"
+    name="quantity">
+  </div>
+
+  <div class="form-group mt-2">
+    <label for="price">price</label>
+    <input [(ngModel)]="newProduct.price" type="number" class="form-control" id="price" placeholder="price"
+    name="price">
+  </div>
+
+  <div class="form-group mt-2">
+    <label for="productImage">productImage</label>
+    <input [(ngModel)]="newProduct.imgUrl" type="file" class="form-control-file" id="productImage"
+    name="productImage">
+  </div>
+  
+<select class="form-select form-select-lg mb-3 w-25"   aria-label=".form-select-lg example">
+    <option  selected [value]="0">All</option>
+  <option  [(ngModel)]="category.name" *ngFor="let category of categories" [value]="category.id"  selected >{{category?.name}}</option>
+</select>
+
+
+  
+  <button [disabled]="addProductForm.invalid" type="submit" (click)="AddnewProduct(newProduct)" class="btn btn-primary">Submit</button>
+</form>
+
+
+
+

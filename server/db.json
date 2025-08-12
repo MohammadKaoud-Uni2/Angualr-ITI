@@ -1,0 +1,108 @@
+{
+  "products": [
+    {
+      "id": "100",
+      "name": "Dell",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 1,
+      "price": 12000,
+      "quantity": 3
+    },
+    {
+      "id": "200",
+      "name": "Dell",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 1,
+      "price": 12000,
+      "quantity": 3
+    },
+    {
+      "id": "300",
+      "name": "toshiba",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 1,
+      "price": 14000,
+      "quantity": 5
+    },
+    {
+      "id": "400",
+      "name": "hp",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 1,
+      "price": 144000,
+      "quantity": 2
+    },
+    {
+      "id": "500",
+      "name": "iphone",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 2,
+      "price": 1200,
+      "quantity": 11
+    },
+    {
+      "id": "600",
+      "name": "samsung",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 2,
+      "price": 900,
+      "quantity": 14
+    },
+    {
+      "id": "700",
+      "name": "A7a",
+      "imgUrl": "https://picsum.photos/200/300",
+      "categoryId": 3,
+      "price": 1400,
+      "quantity": 1
+    },
+    {
+      "id": "919c",
+      "name": "ewqewq",
+      "quantity": 111,
+      "price": 22112,
+      "imgUrl": "C:\\fakepath\\CodeToDetec.png"
+    },
+    {
+      "id": "039c",
+      "name": "asddas",
+      "quantity": 212,
+      "price": 11
+    },
+    {
+      "id": "6a1c",
+      "name": "asddas",
+      "quantity": 212,
+      "price": 11,
+      "imgUrl": "C:\\fakepath\\CodeToDetec.png"
+    },
+    {
+      "id": "6435",
+      "name": "dsadas",
+      "quantity": 112,
+      "price": 22,
+      "imgUrl": "C:\\fakepath\\Clean Architiure .png"
+    },
+    {
+      "id": "65f8",
+      "name": "wqwqwq",
+      "quantity": 12,
+      "price": 222,
+      "imgUrl": "C:\\fakepath\\BotPressConfiguration.png"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Laptop"
+    },
+    {
+      "id": "2",
+      "name": "Mobile"
+    },
+    {
+      "id": "3",
+      "name": "tablet"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<select class="form-select form-select-lg mb-3 w-25"  [(ngModel)]="SelectedCategoryId" aria-label=".form-select-lg example">
+    <option  selected [value]="0">All</option>
+  <option *ngFor="let category of categories" [value]="category.id"  selected >{{category?.name}}</option>
+
+</select>
+<p>{{CurrentBalance}}</p>
+<app-home #TestComponent [ReceviedCategoryId]="SelectedCategoryId" (CalculatedPrice)="ReceiveTotalPrice($event)" (newProduct)="AddProduct($event)"></app-home>
+
+
+<div  class="row">
+  @for(product of CurrentProducts;track product.id; let i=$index){
+    <div  Cardhighlight="pink" externalColor="blue" class="card col-3">
+    <ng-container *ngIf="product.quantity>0">
+    <img class="card-img-top"  height="100px" width="100px" [src]="product.imgUrl" alt="Card image cap">
+    <div class="card-body" [ngStyle]="{'border':product.quantity>3?'1px red solid':'1px green solid'}">
+      <h5 class="card-title" [ngClass]="(product.quantity>4)?'text-primary':'text-danger'">{{product.name}}</h5>
+      <!-- <p class="card-text" *ngIf="product.quantity!=1 else lastitem;">{{product.quantity}}</p>
+      <ng-template #lastitem><p>fucking last item</p></ng-template> -->
+        <!-- <div class="card-text" [ngSwitch]="product.quantity">
+            <p *ngSwitchCase=1>one Item</p>
+            <p *ngSwitchCase=2>secondItem</p>
+            <p *ngSwitchDefault="">Fuckoff</p>
+        </div> -->
+        @switch (product.quantity) {
+          @case (1) {
+           <p>one item</p>
+
+          }
+          @case (2) {
+            <p>SecondItem</p>
+          }
+
+          @default(){
+            <p>fuck off</p>
+          }
+        }
+      <p class="card-text"><small class="text-muted">{{product.price|currency:'EUR':'symbol'}}</small></p>
+    </div>
+    <div class="card-footer">
+        <div class=" w-50 d-flex flex-row">
+           
+            <button class="btn btn-danger"(click)="DeleteProduct(product)">Delete</button>
+            <button class="btn btn-info" (click)="ProductDetail(product.id)" >Details</button>
+        </div>
+    </div>
+    </ng-container>
+</div>
+
+  }
+  @empty {
+
+    <h1>Empty  </h1>
+  }
+  <input #TestViewChild type="text">
+ 

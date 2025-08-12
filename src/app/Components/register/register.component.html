@@ -1,0 +1,64 @@
+<form [formGroup]="reactiveForm">
+    
+    {{reactiveForm.value|json}}
+
+
+
+
+  <div class="form-group" React>
+    <label for="exampleInputEmail1">Email address</label>
+    <input  formControlName="email" name="email" type="email" class="form-control" id="Email Address" aria-describedby="emailHelp" placeholder="Enter email">
+    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+  </div>
+
+
+    <div class="form-group mt-2">
+    <label for="Name">Name</label>
+    <input required minlength="3" formControlName="name" name="name" type="text" class="form-control" id="Name" aria-describedby="Name" placeholder="Enter Name">
+    @if (reactiveForm.touched&&reactiveForm.invalid) {
+                @if (name?.errors?.['required']) {
+     <p class="text-danger">Name is Required </p>
+    }
+    @if(name?.errors?.['minlength']){
+        <p class="text-danger">Minimum number of Characters Must be 3 At least </p>
+    }
+    }
+
+    <small id="Name" class="form-text text-muted">We'll never share your email with anyone else.</small>
+  </div>
+
+
+  <div class="form-group mt-2">
+    <label   for="exampleInputPassword1">Password</label>
+    <input formControlName="password" name="password" type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+  </div>
+ 
+
+    <div formGroupName="address">
+      <div class="form-group mt-2">
+    <label for="city">city</label>
+    <input formControlName="city" name="city" type="text" class="form-control" id="city" aria-describedby="city" placeholder="Enter city">
+  </div>
+   <div class="form-group mt-2">
+    <label for="street">street</label>
+    <input formControlName="street" name="street" type="text" class="form-control" id="street" aria-describedby="street" placeholder="Enter street">
+  </div>
+  </div>
+  <div formArrayName="phoneNumbers">
+    
+   <div *ngFor="let ph of phoneNumbers.controls  let i=index;" class="form-group mt-2">
+    <label for="phone">phoneNumber</label>
+    <input [formControlName]="i" name="phone" type="text" class="form-control" id=phone aria-describedby="phone" placeholder="Enter phoneNumber">
+
+  </div>
+    <button class="btn btn-success m-5" (click)="AddphoneNumber()">+</button>
+  </div>
+  
+
+ 
+ 
+
+
+  
+  <button type="submit" [disabled]="reactiveForm.invalid"  class="btn btn-primary mt-3">Submit</button>
+</form>

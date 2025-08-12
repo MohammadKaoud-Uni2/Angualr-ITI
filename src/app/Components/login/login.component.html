@@ -1,0 +1,5 @@
+<div class="d-flex flex-row">
+    <button (click)="login()" [disabled]="isUserAuth" class="btn btn-primarty">login</button>
+    <button (click)="logout()" [disabled]="!isUserAuth" class="btn btn-danger">logout</button>
+
+</div>
